@@ -43,8 +43,8 @@ label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px;text-trans
 .chip{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:var(--card2);color:var(--mut);white-space:nowrap}
 .chip.g{background:rgba(74,222,128,.15);color:var(--ac)}
 .chip.y{background:rgba(251,191,36,.15);color:var(--warn)}
-.tabs{position:fixed;left:0;right:0;bottom:0;background:#0b0d10;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;padding:8px 8px calc(10px + var(--gap,0px));z-index:5;bottom:calc(-1 * var(--gap,0px))}
-.tabs button{flex:1;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:2px 6px}
+.tabs{position:fixed;left:0;right:0;bottom:0;height:60px;box-sizing:border-box;overflow:hidden;background:#0b0d10;border-top:1px solid var(--line);display:flex;align-items:flex-start;padding:6px 8px 0;z-index:5}
+.tabs button{flex:1;height:48px;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;font-size:11px;padding:0 6px;line-height:1.2}
 .tabs button span{font-size:22px;line-height:1}
 .tabs button.on{color:var(--ac)}
 #sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10;display:none}
@@ -219,7 +219,7 @@ function vSettings(){
   <div class="grid2"><button data-act="export">Export backup</button><button data-act="import">Import backup</button></div>
   <input type="file" id="imp" accept="application/json" style="display:none"></div>
   <button class="ghost dng full" data-act="reset">Erase all data</button>
-  <div class="mut small" style="text-align:center;margin-top:20px">Overload v5 · works offline</div><div class="mut small" id="dbg" style="text-align:center;margin-top:6px"></div>`;
+  <div class="mut small" style="text-align:center;margin-top:20px">Overload v6 · works offline</div><div class="mut small" id="dbg" style="text-align:center;margin-top:6px"></div>`;
 }
 
 /* ---------- sheets ---------- */
