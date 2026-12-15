@@ -43,7 +43,7 @@ label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px;text-trans
 .chip{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:var(--card2);color:var(--mut);white-space:nowrap}
 .chip.g{background:rgba(74,222,128,.15);color:var(--ac)}
 .chip.y{background:rgba(251,191,36,.15);color:var(--warn)}
-.tabs{position:fixed;left:0;right:0;bottom:0;height:60px;box-sizing:border-box;overflow:hidden;background:#0b0d10;border-top:1px solid var(--line);display:flex;align-items:flex-start;padding:6px 8px 0;z-index:5}
+.tabs{position:fixed;left:0;right:0;bottom:0;height:60px;bottom:calc(-1 * var(--gap,0px));box-sizing:border-box;overflow:hidden;background:#0b0d10;border-top:1px solid var(--line);display:flex;align-items:flex-start;padding:6px 8px 0;z-index:5}
 .tabs button{flex:1;height:48px;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;font-size:11px;padding:0 6px;line-height:1.2}
 .tabs button span{font-size:22px;line-height:1}
 .tabs button.on{color:var(--ac)}
@@ -219,7 +219,7 @@ function vSettings(){
   <div class="grid2"><button data-act="export">Export backup</button><button data-act="import">Import backup</button></div>
   <input type="file" id="imp" accept="application/json" style="display:none"></div>
   <button class="ghost dng full" data-act="reset">Erase all data</button>
-  <div class="mut small" style="text-align:center;margin-top:20px">Overload v6 · works offline</div><div class="mut small" id="dbg" style="text-align:center;margin-top:6px"></div>`;
+  <div class="mut small" style="text-align:center;margin-top:20px">Overload v7 · works offline</div><div class="mut small" id="dbg" style="text-align:center;margin-top:6px"></div>`;
 }
 
 /* ---------- sheets ---------- */
@@ -396,7 +396,7 @@ function fit(){
   const d=$('#dbg');if(d)d.textContent=`inner ${innerWidth}x${innerHeight} · screen ${screen.width}x${screen.height} · bar ${Math.round(bottom)} · standalone ${sa} · gap ${gap}`;
 }
 render();
-addEventListener('load',()=>setTimeout(fit,50));addEventListener('resize',fit);
+addEventListener('load',()=>setTimeout(fit,50));addEventListener('resize',fit);addEventListener('pageshow',()=>setTimeout(fit,50));
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
