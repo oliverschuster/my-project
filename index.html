@@ -43,7 +43,7 @@ label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px;text-trans
 .chip{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:var(--card2);color:var(--mut);white-space:nowrap}
 .chip.g{background:rgba(74,222,128,.15);color:var(--ac)}
 .chip.y{background:rgba(251,191,36,.15);color:var(--warn)}
-.tabs{position:fixed;left:0;right:0;bottom:0;height:60px;box-sizing:border-box;overflow:hidden;background:#0b0d10;border-top:1px solid var(--line);display:flex;align-items:flex-start;padding:6px 8px 0;z-index:5}
+.tabs{position:fixed;left:0;right:0;bottom:0;height:52px;box-sizing:border-box;overflow:hidden;background:#0b0d10;border-top:1px solid var(--line);display:flex;align-items:flex-start;padding:4px 8px 0;z-index:5}
 .tabs button{flex:1;height:48px;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;font-size:11px;padding:0 6px;line-height:1.2}
 .tabs button span{font-size:22px;line-height:1}
 .tabs button.on{color:var(--ac)}
@@ -218,7 +218,7 @@ function vSettings(){
   <div class="grid2"><button data-act="export">Export backup</button><button data-act="import">Import backup</button></div>
   <input type="file" id="imp" accept="application/json" style="display:none"></div>
   <button class="ghost dng full" data-act="reset">Erase all data</button>
-  <div class="mut small" style="text-align:center;margin-top:20px">Overload v8 · works offline</div>`;
+  <div class="mut small" style="text-align:center;margin-top:20px">Overload v9 · works offline</div>`;
 }
 
 /* ---------- sheets ---------- */
@@ -384,21 +384,7 @@ document.addEventListener('change',ev=>{
   }
 });
 
-function fit(){
-  const probe=document.createElement('div');
-  probe.style.cssText='position:fixed;left:0;top:0;width:0;height:100vh;visibility:hidden';
-  const pe=document.createElement('div');
-  pe.style.cssText='position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom);visibility:hidden';
-  document.body.append(probe,pe);
-  const vh=probe.getBoundingClientRect().height,env=pe.getBoundingClientRect().height;
-  probe.remove();pe.remove();
-  const sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
-  let d=$('#dbg');
-  if(!d){d=document.createElement('div');d.id='dbg';d.style.cssText='position:fixed;top:calc(env(safe-area-inset-top) + 2px);left:0;right:0;text-align:center;font-size:10px;color:#fbbf24;z-index:99;pointer-events:none';document.body.append(d)}
-  d.textContent=`inner ${innerHeight} · vv ${Math.round(visualViewport?visualViewport.height:0)} · client ${document.documentElement.clientHeight} · 100vh ${Math.round(vh)} · screen ${screen.height} · env ${env} · bar ${Math.round($('#tabs').getBoundingClientRect().bottom)} · sa ${sa}`;
-}
 render();
-addEventListener('load',()=>setTimeout(fit,50));addEventListener('resize',fit);addEventListener('pageshow',()=>setTimeout(fit,50));
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
